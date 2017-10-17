@@ -1,0 +1,1 @@
+Aeon 2D Engine is a very simple game engine for 2D games developed in python using pygame. It was originally intended for isometric games, but is capable of running other types of 2D games.
