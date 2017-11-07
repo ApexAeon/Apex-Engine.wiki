@@ -1,0 +1,2 @@
+Hello, new developer. Thanks for helping me out. 
+I'll try to be as quick as I can. The engine uses pygame, which is a library for python that allows you to do stuff like handle key and mouse events, and draw images onto the screen and all that good stuff. It's pretty simple, you might want to know some basic functions of it, and you definitely need to know python syntax. The engine has two main python scripts, `frame.py` and `game.py`. Frame.py 
