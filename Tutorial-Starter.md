@@ -1,4 +1,4 @@
-# Background Info
+# BACKGROUND INFO
 Hello, new developer. Thanks for helping me out. 
 I'll try to be as quick as I can. The engine uses pygame, which is a library for python that allows you to do stuff like handle key and mouse events, and draw images onto the screen and all that good stuff. It's pretty simple, you might want to know some basic functions of it, and you definitely need to know python syntax.  At this point in the engine, I don't have to deal with annoying pygame functions all the time, as I've already built a sort of shell around it, but still sometimes I have to write in some pygame code, which can be tricky to understand. 
 
@@ -16,7 +16,7 @@ For non isometric, x and y on the screen are the same as x and y in the level. T
 ## Collision Detection and Movement
    Depending on certain variables contained in the dictionary `gamestate`, the game decides whether or not it should move the player and by how much. It does this by first detecting if moving the player will result in a collision. It simply adds the current velocity to a position and tests if that new position collides with something called a mask. A mask in pygame is like a hitbox, and the player and the level have a mask. The level's mask is created by editing the image file of the level and erasing everywhere that the player is allowed to stand. This new mask file is saved as `walls.png` and is converted into a mask by pygame, as well as `hitbox.png`. Then, with the new calculated position, the game checks for a collision, if there is no collision it sets the position to the position plus the velocity. If there is a collision, it doesn't change the player's position. There is some other stuff that's going on with movement as well, like velocity, acceleration, etc. but that part of the engine is mostly finished anyway. Jumping is not finished.
 That's pretty much what happens in the main loop.
-# Other Functions
+# OTHER FUNCTIONS
    There are many other functions in `game.py` that facilitate things like saving and loading, making a new game, loading assets, and calculating character positions. This section will go over them one by one.
 
 
