@@ -19,7 +19,21 @@ That's pretty much what happens in the main loop.
 # OTHER FUNCTIONS
    There are many other functions in `game.py` that facilitate things like saving and loading, making a new game, loading assets, and calculating character positions. This section will go over them one by one.
 ## `loadAssets()`
-   This function is ran whenever the program is opened. It loads all the images from a list in `assets.json` and stores those images, which are pygame surface objects, in a special dictionary for assets. This dictionary is incredibly originally called `assets`. Wow! 
+   This function is ran only once, whenever the program is opened. It loads all the images from a list in `assets.json` and stores those images, which are pygame surface objects, in a special dictionary for assets. This dictionary is incredibly originally called `assets`. Wow! If it tries to load an image from a file that doesn't exist, it will load a missing texture placeholder, `error.png` instead. If that can't be loaded either, the game will crash so never delete `error.png`! This function has no arguments and returns nothing.
+## `getAsset()`
+   It is not a good idea to access assets using the basic python syntax like `assets['character'].blit((0,0))` because if you try to use an asset from `assets` that isn't in `assets` because it isn't a real asset, then the game with crash. So instead, use `getAsset()`. This retrieves a singular asset from the `assets` dictionary and returns it as a pygame surface object. Pass a string to this function to tell it the name of the asset to get.
+## `getMask()`
+   This function is similar in principle to `getAsset()` as it's main purpose is to prevent crashes and provide a missing asset placeholder rather than causing a python throwback. Pass it a name, and a pygame mask object will be returned from the dictionary `masks`, which is populated in the `loadLevel()` function. Masks are like hitboxes, they are like images but they only have 1 or 0, 0 being empty space, 1 being something that can be collided with. Masks have many built in functions for collision detection, and masks are made by converting images, where transparency will be treated as empty space and anything else will be collidable.
+## `loadAsset()`
+   If you are loading an asset that doesn't belong in the assets dictionary, such as a level or an image that is meant to be simply turned into a mask, you can use this rather than adding it to the `assets.json`. This is used in `loadLevel`. It prevents crashing the game by returning a missing texture if you attempt to load something nonexistent.
+## `getLevel()`
+   This component is like many of the other `get` functions, it returns a part of the level, as the level does involve many image components.
+## `loadLevel()`
+   This function is runned, like `loadAssets()`, at the beginning of program interpretation, but it will also run every time the level is changed. It loads the proper level specified by the `gamestate` dictionary, creates masks out of some of the images, and puts some of the images into the dictionary `level`. This function also loads the level's data files, which are JSON files. It returns nothing.
+# THE `gamestate`
+   `gamestate` is a dictionary that defines everything that is happening in game. When the game first runs, `gamestate` is loaded from a JSON file `/data/save/new.json`
+   This section will go over all the keys and values in `gamestate` and what they mean.
+
 
 
 
