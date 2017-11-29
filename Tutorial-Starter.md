@@ -18,6 +18,8 @@ For non isometric, x and y on the screen are the same as x and y in the level. T
 That's pretty much what happens in the main loop.
 # OTHER FUNCTIONS
    There are many other functions in `game.py` that facilitate things like saving and loading, making a new game, loading assets, and calculating character positions. This section will go over them one by one.
+## `loadAssets()`
+   This function is ran whenever the program is opened. It loads all the images from a list in `assets.json` and stores those images, which are pygame surface objects, in a special dictionary for assets. This dictionary is incredibly originally called `assets`. Wow! 
 
 
 
