@@ -33,9 +33,3 @@ That's pretty much what happens in the main loop.
 # THE `gamestate`
    `gamestate` is a dictionary that defines everything that is happening in game. When the game first runs, `gamestate` is loaded from a JSON file `/data/save/new.json`
    This section will go over all the keys and values in `gamestate` and what they mean.
-
-
-
-
-END OF TUTORIAL FOR NOW - I WILL ADD
-  
