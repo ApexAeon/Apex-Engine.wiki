@@ -1,0 +1,3 @@
+Trigger may refer to...
+* [Trigger (Entity Type)](https://github.com/ApexAeon/Apex-Engine/wiki/Trigger-(Entity-Type))
+* [Trigger (Entity Event)](https://github.com/ApexAeon/Apex-Engine/wiki/Trigger-(Entity-Event))
